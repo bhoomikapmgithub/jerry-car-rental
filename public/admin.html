@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard - Jerry Car Rental</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/main.js" defer></script>
+</head>
+<body>
+  <h2>Admin Dashboard</h2>
+  <p>Login as <strong>admin@example.com / admin123</strong> on the Login page, then use this dashboard.</p>
+
+  <a href="index.html" class="nav-btn">Home</a>
+  <a href="bookings.html" class="nav-btn">My Bookings</a>
+
+  <div class="card">
+    <h3>Add New Car</h3>
+    <label>City</label>
+    <select id="adminCitySelect"></select><br>
+
+    <input id="adminModel" placeholder="Model"><br>
+    <input id="adminBrand" placeholder="Brand"><br>
+    <input id="adminPrice" type="number" placeholder="Price per day"><br>
+
+    <select id="adminStatus">
+      <option value="available">Available</option>
+      <option value="unavailable">Unavailable</option>
+    </select><br>
+
+    <button onclick="adminAddCar()">Add Car</button>
+    <p id="adminMsg"></p>
+  </div>
+
+  <div class="card" style="max-width:800px;">
+    <h3>Cars (All)</h3>
+    <label>Filter by City:</label>
+    <select id="adminFilterCity" onchange="adminLoadCars()"></select>
+
+    <table id="adminCarsTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Brand</th>
+          <th>Model</th>
+          <th>City</th>
+          <th>Price/Day</th>
+          <th>Status</th>
+          <th>Toggle</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="card" style="max-width:800px;">
+    <h3>Bookings (Filter by City)</h3>
+    <label>City:</label>
+    <select id="adminBookingsCity" onchange="adminLoadBookings()"></select>
+    <div id="adminBookingsList"></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Book Car</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/main.js" defer></script>
+</head>
+<body>
+
+  <h2 id="carTitle">Book Car</h2>
+
+  <div class="card" style="max-width:360px;">
+    <label>Start date:</label>
+    <input type="date" id="start_date" onchange="calculatePrice()"><br>
+
+    <label>End date:</label>
+    <input type="date" id="end_date" onchange="calculatePrice()"><br>
+
+    <p id="pricePreview" style="font-weight:600;"></p>
+
+    <button onclick="bookCar()">Confirm Booking</button>
+
+    <p id="msg"></p>
+  </div>
+
+  <a href="index.html">Back</a>
+
+</body>
+</html>
